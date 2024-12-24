@@ -2,7 +2,7 @@
 
 # ゴースト使用者向け
 * UGM導入後、ファイアウォールから「ugm_server.exe」の動作を許可するかどうか聞かれる場合があります
-![Windows11でのファイアウォールのダイアログ例](https://gist.github.com/user-attachments/assets/f575998f-f2e3-4d2b-9031-71aff5ef050e "Windows11でのファイアウォールのダイアログ例")
+![image](https://github.com/user-attachments/assets/f8e567b3-10c6-4fac-a7c0-20a48817e0c7)
   * 「ugm_server.exe」はSSPと情報をやりとりできるようにするためのアプリです
   * 深刻な不具合などの無いように気を付けますが、何か不利益があっても補償はできない、ということをご理解の上で許可してください
   * 許可しなかった場合、メッセージ受信履歴を閲覧できなくなります
