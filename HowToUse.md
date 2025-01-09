@@ -121,7 +121,7 @@
 ----
 
 # ゴースト制作者向け
-* スクリプト作成には[UGM補助ゴースト](#https://github.com/lost-nd-xxx/UGMNavigator_Umechan/wiki)を使うと便利です
+* スクリプト作成には[UGM補助ゴースト](https://github.com/lost-nd-xxx/UGMNavigator_Umechan/wiki)を使うと便利です
   * 必須ではありません
 
 * 以下のどれかの状態に当てはまる時、メッセージの送受信は行われません
