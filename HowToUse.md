@@ -301,7 +301,7 @@
 
 	＊OnUkagakaGhostMessenger_RaiseNotification
 	＞何もしないをする【タブ】（中断不可フラグ）==1
-	＄今回は喋らない【タブ】有効	
+
 	＊何もしないをする
 	＄スクリプトの一番頭【タブ】\C\e
 	＃\C\eを返す例
