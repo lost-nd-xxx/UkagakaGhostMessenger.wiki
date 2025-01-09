@@ -122,7 +122,7 @@ Referenceは順不同\
 ### EventReference
 \[省略可]発生時に起動中のゴーストへ送信する情報\
 \[省略時の動作]動作なし\
-[OnUkagakaGhostMessenger_Ringing](#OnUkagakaGhostMessenger_Ringing)のReference3～に追加の情報を入れることができる(複数可)\
+[OnUkagakaGhostMessenger_Ringing](#OnUkagakaGhostMessenger_Ringing)の末尾に追加の情報を入れることができる(複数可)\
 複数の情報を入れる場合は`--EventReference=追加情報１,--EventReference=追加情報２`などのように指定\
 OnUkagakaGhostMessenger_Ringingで通知されるときの順番は、この項目の記述された順と同じ
 
