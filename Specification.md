@@ -242,7 +242,7 @@ OnUkagakaGhostMessenger_Ringingで通知されるときの順番は、この項�
 `--Condition=Message_IsNotRead:ゴースト名１/送信者識別子１/メッセージ識別子１:ゴースト名２/送信者識別子２/メッセージ識別子２:...`
 
 #### Ugm_IsRunning:1または0
-**＊未実装＊**\
+**＊実装見送り＊**　[プルリク歓迎](https://github.com/lost-nd-xxx/UkagakaGhostMessenger/issues/10)\
 プラグイン非動作中の擬似的な受信を行うor行わないを設定する
 
 ##### 現時点での動作
