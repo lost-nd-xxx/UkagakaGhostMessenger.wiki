@@ -242,7 +242,7 @@ OnUkagakaGhostMessenger_Ringingで通知されるときの順番は、この項�
 `--Condition=Message_IsNotRead:ゴースト名１/送信者識別子１/メッセージ識別子１:ゴースト名２/送信者識別子２/メッセージ識別子２:...`
 
 #### Ugm_IsRunning:1または0
-**＊実装見送り＊**　[プルリク歓迎](https://github.com/lost-nd-xxx/UkagakaGhostMessenger/issues/10)\
+**＊実装見送り中＊**　[プルリク歓迎](https://github.com/lost-nd-xxx/UkagakaGhostMessenger/issues/10)\
 プラグイン非動作中の擬似的な受信を行うor行わないを設定する
 
 ##### 現時点での動作
@@ -251,19 +251,22 @@ OnUkagakaGhostMessenger_Ringingで通知されるときの順番は、この項�
 * 受信判定は、プラグイン動作中にのみ実行される
 * 履歴での受信時刻の表示は、受信表示が発生した瞬間のものになる
 
-##### （未実装）この条件が1の場合
+##### この条件が1の場合
+**＊実装見送り中＊**　[プルリク歓迎](https://github.com/lost-nd-xxx/UkagakaGhostMessenger/issues/10)\
 プラグイン動作中にのみこの条件が達成扱いになる\
 他の条件と併用する場合、受信判定等は以下のように行われる
 * 受信判定は、プラグイン動作中にのみ実行される
 * 履歴での受信時刻の表示は、プラグイン動作中にすべての条件を達成した瞬間＋Lateの設定を加味したものになる
 
-##### （未実装）この条件が0または未設定の場合
+##### この条件が0または未設定の場合
+**＊実装見送り中＊**　[プルリク歓迎](https://github.com/lost-nd-xxx/UkagakaGhostMessenger/issues/10)\
 常時この条件が達成扱いになる（プラグイン非動作中、ベースウェア未起動中を含む）\
 他の条件と併用する場合、受信判定等は以下のように行われる
 ・プラグイン非動作中の受信判定は、次回のプラグイン起動直後に実行される
 ・履歴での受信時刻の表示は、すべての条件の判定を総合したもの＋Lateの設定を加味したものになる
 
-##### （未実装）Ugm_IsRunningが0または未設定の場合の受信条件の振る舞い分類
+##### Ugm_IsRunningが0または未設定の場合の受信条件の振る舞い分類
+**＊実装見送り中＊**　[プルリク歓迎](https://github.com/lost-nd-xxx/UkagakaGhostMessenger/issues/10)\
 * A: 動作中・非動作中に関わらず判定される
   * Time_After、Time_Seconds、Time_DayOfWeek、Time_During
 * B: 動作中にのみ判定が行われる
