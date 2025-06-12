@@ -292,13 +292,14 @@
       * OnUkagakaGhostMessenger_SendComplete
       * OnUkagakaGhostMessenger_SendFailur
 
-### 里々での記述例
+### 里々での記述例（【推奨】\tを入れる版）
 	＊中断されたくないイベント
 	：\tこのトークを喋っている間は、プラグインによって割り込み中断されません。
 	＃\tを入れる例
 	＃効果が続くのは\eが来るまでです。
 	＃選択肢のジャンプ先などでは\tを再度記述する必要があります。
 
+### 里々での記述例（\C\eを返す版）
 	＊OnUkagakaGhostMessenger_RaiseNotification
 	＞何もしないをする【タブ】（中断不可フラグ）==1
 	＊何もしないをする
@@ -345,7 +346,7 @@
 * プラグインをアンインストールすると、全て消えます。
   * 受信履歴・受付済みの送信予約も全て消えます。
 * 画像を手動で削除することもできます。
-  * 画像は`【SSPのプラグインフォルダ】\UkagakaGhostMessenger\localweb\html\res\image\【ゴースト名】\`に保存されています。
+  * 画像は`【SSPのプラグインフォルダ】\UkagakaGhostMessenger\localweb\html\res\image\<ゴースト名の冒頭(上限は半角40字)>_<被り除け文字列>\`に保存されています。
   * 表示に必要な画像が削除された場合、履歴の表示が不格好になります。
 
 ----
@@ -377,6 +378,8 @@
 ## 現状では修正の難しい仕様
 開発者の技術力の限界などが主な原因です\
 よい方法があればpull requestなどお待ちしております
+* [ゴースト名を扱う時、「ghost name」＆「ghost_name」などの酷似した組み合わせを区別できない](https://github.com/lost-nd-xxx/UkagakaGhostMessenger/issues/9)
+  * メッセージ発動条件においての場合です。メッセージ送信元のゴースト名は正しく保持されます。
 * [ベースウェアとプラグインの未起動中には受信条件が達成されない](https://github.com/lost-nd-xxx/UkagakaGhostMessenger/issues/10)
 * [1秒につき1件しかメッセージ受信の判定が行われない](https://github.com/lost-nd-xxx/UkagakaGhostMessenger/issues/11)
 
