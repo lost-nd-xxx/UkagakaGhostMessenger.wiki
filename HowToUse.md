@@ -371,7 +371,6 @@
 
 ## 変更する予定のある仕様
 [修正困難と判断したものは移動しました](#現状では修正の難しい仕様)
-* [「ghost name」＆「ghost_name」などがUGM内部で同一視されてしまう](https://github.com/lost-nd-xxx/UkagakaGhostMessenger/issues/9)
 
 ----
 
