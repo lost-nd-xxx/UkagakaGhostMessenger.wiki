@@ -31,9 +31,10 @@ Reference7～: ランダム選択結果続き（あれば）
 \[対象ゴースト]このプラグインにイベントを送付したゴースト\
 \[イベント種別]GET(即時トーク可能)\
 \[いつ]イベントの処理に成功したとき\
-Reference0: 成功種別（普通の送信の時：`send`、送信単体取り消しの時：`cancel`）\
+Reference0: 成功種別（普通の送信の時：`send`、取り消しの時：`cancel`）\
 Reference1: 指定されていた送信者識別子\
-Reference2: 指定されていたメッセージ識別子
+Reference2: 指定されていたメッセージ識別子（[OnUkagakaGhostMessenger_Cancel](#OnUkagakaGhostMessenger_Cancel)の時は空欄）\
+取り消しは、[Enable](#Enable)を0にした送信と、[OnUkagakaGhostMessenger_Cancel](#OnUkagakaGhostMessenger_Cancel)の両方
 
 ## OnUkagakaGhostMessenger_SendFailure
 \[対象ゴースト]このプラグインにイベントを送付したゴースト\
@@ -47,6 +48,7 @@ Reference2: 指定されていたメッセージ識別子（わからない場�
 * ゴーストから`\![raiseplugin,UkagakaGhostMessenger,イベント名,Reference0,Reference1,～～]`などとする
 * [ゴースト名に含まれるシステム予約字は半角アンダーバーに差し替えた状態で送る](#差し替え対象のシステム予約字)
   * 例: Emily/Phase4.5 -> Emily_Phase4.5
+  * 2.0.0からは、差し替える前の名前で送っても同じゴーストとして扱われる（ただし`:`と`/`は[Condition](#Condition)の区切りに使うため、条件に書くときは差し替えた形にすること）
 
 ## OnUkagakaGhostMessenger_Trigger
 Reference0: \[省略不可]イベント識別子\
@@ -69,7 +71,9 @@ Reference2: \[省略不可]メッセージ識別子\
 ## OnUkagakaGhostMessenger_Cancel
 Reference0: \[省略可]送信者識別子\
 \[省略時の動作]そのゴーストに属する送信者識別子全て\
-指定した送信者識別子の送信予約を全て取り消す
+指定した送信者識別子の送信予約を全て取り消す\
+条件を満たして受信を待っているメッセージも取り消される\
+取り消しが終わると[OnUkagakaGhostMessenger_SendComplete](#OnUkagakaGhostMessenger_SendComplete)（Reference0は`cancel`）が返される
 
 ## OnUkagakaGhostMessenger_Send
 メッセージ送信や送信取り消しなどの設定\
@@ -112,7 +116,8 @@ Referenceは順不同\
 \[省略可]そのメッセージを有効にするかどうか\
 \[省略時の動作]1(有効)\
 1で有効、0で無効\
-設定済みのメッセージを停止したい時用
+設定済みのメッセージを停止したい時用\
+0にすると、条件を満たして受信を待っているメッセージも取り消される
 
 ### Text
 \[省略可]メッセージ本文\
@@ -141,7 +146,15 @@ OnUkagakaGhostMessenger_Ringingで通知されるときの順番は、この項�
 \[省略可能]メッセージが実際に表示される条件（複数指定OK）\
 \[省略時の動作]送信後、即時全ての条件達成となる\
 [Late](#Late)の指定がない場合、条件達成後に即時メッセージ表示される\
-以下、`--Condition=Time_Seconds:1800,--Condition=Ghost_IsBooting:Emily_Phase4`などの形で指定
+以下、`--Condition=Time_Seconds:1800,--Condition=Ghost_IsBooting:Emily_Phase4`などの形で指定\
+条件の値は`:`と`/`で区切って読むため、`:`や`/`を含む送信者識別子・メッセージ識別子は条件に書けない（ゴースト名は[差し替えた形](#差し替え対象のシステム予約字)で書く）
+
+#### 能動条件と受動条件
+* 「〜した瞬間にのみ達成」となる条件（能動条件）は、1つのメッセージに1つまでしか指定できない
+  * 能動条件：Ghost_Booted、Ghost_Closed、Ghost_Triggered、Message_Run、Message_Read
+  * 2つ以上指定したメッセージは、発生しない
+* それ以外の条件（受動条件）は、いくつでも組み合わせられる
+  * 能動条件と組み合わせた場合は、能動条件が達成された瞬間に、受動条件もすべて達成されているときだけ発生する
 
 #### Time_After:年4桁/月2桁/日2桁/時2桁/分2桁
 指定時刻以降\
@@ -167,8 +180,8 @@ OnUkagakaGhostMessenger_Ringingで通知されるときの順番は、この項�
 
 #### Time_During:数字4桁/数字4桁
 現在時刻が設定された時間帯である間のみ、この条件は達成となる\
-0時0分〜23時59分を数字4桁_数字4桁で指定する\
-`2200_0300`などの0時またぎも設定可能\
+0時0分〜23時59分を数字4桁/数字4桁で指定する（時2桁と分2桁をつなげる。22時30分なら`2230`）\
+`2200/0300`などの0時またぎも設定可能\
 複数設定時は`0600/0800:1200/1300:1800/1900`などのように:で区切る
 
 #### Ghost_Booted:ゴースト名
@@ -197,7 +210,9 @@ OnUkagakaGhostMessenger_Ringingで通知されるときの順番は、この項�
 
 #### Ghost_IsInAddressBook:ゴースト名
 特定ゴーストがアドレス帳に登録されている間にのみ、この条件は達成となる\
-複数体指定する時は`Ghost_InAddressBook:ゴースト名１/送信者識別子１:ゴースト名２/送信者識別子２:...`のようにする
+ゴースト名だけを指定した場合は、そのゴーストの送信者が1人でも登録されていれば達成となる\
+送信者を指定する時は`Ghost_IsInAddressBook:ゴースト名/送信者識別子`のようにする\
+複数体指定する時は`Ghost_IsInAddressBook:ゴースト名１:ゴースト名２/送信者識別子２:...`のようにする（すべて登録されている間にのみ達成）
 
 #### Ghost_Triggered:イベント識別子/トリガーを立ててきたゴースト名
 [OnUkagakaGhostMessenger_Trigger](#OnUkagakaGhostMessenger_Trigger)で、\
@@ -230,51 +245,18 @@ OnUkagakaGhostMessenger_Ringingで通知されるときの順番は、この項�
 
 #### Message_IsRead:ゴースト名/送信者識別子/メッセージ識別子
 指定した識別子のメッセージが既読である間にのみ、この条件は達成となる\
+同じ識別子のメッセージを何度か受信している場合は、最後に受信したものが既読かどうかで判定する\
 他ゴーストのメッセージ識別子も指定可\
 複数件指定する時は以下のようにする\
 `--Condition=Message_IsRead:ゴースト名１/送信者識別子１/メッセージ識別子１:ゴースト名２/送信者識別子２/メッセージ識別子２:...`
 
 #### Message_IsNotRead:ゴースト名/送信者識別子/メッセージ識別子
 指定した識別子のメッセージが未読である間にのみ、この条件は達成となる\
-（予約および発生の状況は問わず）\
+（予約および発生の状況は問わず。まだ発生していないメッセージは未読として扱う）\
+同じ識別子のメッセージを何度か受信している場合は、最後に受信したものが未読かどうかで判定する\
 他ゴーストのメッセージ識別子も指定可\
 複数件指定する時は以下のようにする\
 `--Condition=Message_IsNotRead:ゴースト名１/送信者識別子１/メッセージ識別子１:ゴースト名２/送信者識別子２/メッセージ識別子２:...`
-
-#### Ugm_IsRunning:1または0
-**＊実装見送り中＊**　[プルリク歓迎](https://github.com/lost-nd-xxx/UkagakaGhostMessenger/issues/10)\
-プラグイン非動作中の擬似的な受信を行うor行わないを設定する
-
-##### 現時点での動作
-この条件による受信判定等が未実装のため、記述されていてもいなくても動作が一律になります\
-※プラグインのセーブデータの受付済み予約の情報には残るため、実装後には動作が変わります
-* 受信判定は、プラグイン動作中にのみ実行される
-* 履歴での受信時刻の表示は、受信表示が発生した瞬間のものになる
-
-##### この条件が1の場合
-**＊実装見送り中＊**\
-プラグイン動作中にのみこの条件が達成扱いになる\
-他の条件と併用する場合、受信判定等は以下のように行われる
-* 受信判定は、プラグイン動作中にのみ実行される
-* 履歴での受信時刻の表示は、プラグイン動作中にすべての条件を達成した瞬間＋Lateの設定を加味したものになる
-
-##### この条件が0または未設定の場合
-**＊実装見送り中＊**\
-常時この条件が達成扱いになる（プラグイン非動作中、ベースウェア未起動中を含む）\
-他の条件と併用する場合、受信判定等は以下のように行われる
-・プラグイン非動作中の受信判定は、次回のプラグイン起動直後に実行される
-・履歴での受信時刻の表示は、すべての条件の判定を総合したもの＋Lateの設定を加味したものになる
-
-##### Ugm_IsRunningが0または未設定の場合の受信条件の振る舞い分類
-**＊実装見送り中＊**
-* A: 動作中・非動作中に関わらず判定される
-  * Time_After、Time_Seconds、Time_DayOfWeek、Time_During
-* B: 動作中にのみ判定が行われる
-  * Ghost_Booted、Ghost_Closed、Ghost_IsBooting、Ghost_Triggered、Message_Run、Message_Read
-* C: プラグイン非動作中に他の条件が達成されていた場合、プラグイン前回終了時の状態で判定。プラグイン動作中は随時判定
-  * Ghost_Exists、Ghost_NotExists、Ghost_IsInAddressBook、Message_IsRun、Message_IsNotRun、Message_IsRead、Message_IsNotRead
-* D: プラグイン非動作中は達成に固定。プラグイン動作中は随時判定
-  * Ghost_IsNotBooting
 
 # プラグイン独自の記法
 タグの中にタグを含めることはできない
@@ -343,3 +325,29 @@ OnUkagakaGhostMessenger_Ringingで通知されるときの順番は、この項�
 ## 画像コピーの仕様
 * 同じゴーストが同じファイル名で画像を送ってきた場合は、プラグイン側に保存されている画像が即時更新される
   * メッセージ発生のタイミングとは関係ない
+
+# 実装を見送った仕様
+構想はあったものの、実装を見送っているもの\
+よい方法があれば[プルリク歓迎](https://github.com/lost-nd-xxx/UkagakaGhostMessenger/issues/10)
+
+## Ugm_IsRunning:1または0
+[Condition](#Condition)に書くと、プラグイン非動作中の擬似的な受信を行うor行わないを設定する、という構想だったもの\
+現在は、記述しても無視される（エラーにはならないが、効果もない）\
+受信判定は、プラグイン動作中にのみ実行される\
+履歴での受信時刻の表示は、受信表示が発生した瞬間のものになる
+
+### 構想していた動作
+* 1の場合：プラグイン動作中にのみ達成扱い（現在の動作に近い）
+  * 履歴での受信時刻は、プラグイン動作中にすべての条件を達成した瞬間＋Lateの設定を加味したものになる
+* 0または未設定の場合：常時達成扱い（プラグイン非動作中、ベースウェア未起動中を含む）
+  * プラグイン非動作中の受信判定は、次回のプラグイン起動直後に実行される
+  * 履歴での受信時刻は、すべての条件の判定を総合したもの＋Lateの設定を加味したものになる
+  * 他の条件は、次のように判定する構想だった
+    * A: 動作中・非動作中に関わらず判定される
+      * Time_After、Time_Seconds、Time_DayOfWeek、Time_During
+    * B: 動作中にのみ判定が行われる
+      * Ghost_Booted、Ghost_Closed、Ghost_IsBooting、Ghost_Triggered、Message_Run、Message_Read
+    * C: プラグイン非動作中に他の条件が達成されていた場合、プラグイン前回終了時の状態で判定。プラグイン動作中は随時判定
+      * Ghost_Exists、Ghost_NotExists、Ghost_IsInAddressBook、Message_IsRun、Message_IsNotRun、Message_IsRead、Message_IsNotRead
+    * D: プラグイン非動作中は達成に固定。プラグイン動作中は随時判定
+      * Ghost_IsNotBooting
